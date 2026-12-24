@@ -1,0 +1,22 @@
+{
+  "scenario": "event_sensing",
+  "duration_ms": 12000,
+  "methods": [
+    "registered_compiler",
+    "permanent_matched_target",
+    "reactive_ack",
+    "two_phase_matched"
+  ],
+  "registered_request_ms": 540,
+  "event_reactive_action_delay_ms": 60,
+  "seed_range": [
+    270001,
+    270400
+  ],
+  "prepare_delay_ms": 60,
+  "ready_delay_ms": 0,
+  "commit_delay_ms": 0,
+  "commit_timeout_ms": 160,
+  "extra_commit_messages": 2,
+  "extra_commit_bytes": 224
+}

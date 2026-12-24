@@ -1,0 +1,117 @@
+{
+  "packet": {
+    "scenarios": [
+      "periodic_control",
+      "xr_frame",
+      "event_sensing"
+    ],
+    "duration_ms": 4200,
+    "scheduled_episode_start_ms": 600,
+    "scheduled_episode_duration_ms": 2800,
+    "registered_request_ms": 540,
+    "registered_first_event_ms": 600,
+    "command_lead_ms": 60,
+    "core_arms": [
+      "ack0",
+      "ack15",
+      "ack30",
+      "timer60",
+      "timer90"
+    ],
+    "sensitivity_arms": [
+      "ack5",
+      "ack_uniform0to30",
+      "ack_loss01",
+      "ack_loss05",
+      "ack15_loss01",
+      "timer60",
+      "timer90"
+    ],
+    "ack_loss_probability": {
+      "ack_loss01": 0.01,
+      "ack_loss05": 0.05,
+      "ack15_loss01": 0.01
+    },
+    "ack_retry_interval_ms": 20,
+    "ack_max_retries": 2,
+    "control_timeout_ms": 120,
+    "calibration_seed_range": [
+      29001,
+      29400
+    ],
+    "core_seed_range": [
+      30001,
+      30400
+    ],
+    "sensitivity_seed_range": [
+      31001,
+      31100
+    ],
+    "timer_quantiles": [
+      0.95,
+      0.99
+    ],
+    "ack_jitter_range_ms": [
+      0,
+      30
+    ],
+    "tail_arms": [
+      "ack0",
+      "timer60",
+      "timer90"
+    ],
+    "tail_delay_support_ms": [
+      30,
+      45,
+      60,
+      75,
+      90,
+      120,
+      150
+    ]
+  },
+  "state": {
+    "required_scopes": [
+      "RAN",
+      "Transport",
+      "UPF"
+    ],
+    "target_config_id": "v18",
+    "ack_lease_ms": 80,
+    "command_bytes": 96,
+    "ack_bytes": 128,
+    "revoke_bytes": 96,
+    "retransmit_interval_ms": 20,
+    "retransmit_max": 2,
+    "timeout_ms": 100,
+    "node_counts": [
+      1,
+      3,
+      8,
+      16
+    ],
+    "message_observation_delay_support_ms": [
+      1,
+      3,
+      5,
+      10,
+      15
+    ],
+    "message_loss_probabilities": [
+      0.0,
+      0.01,
+      0.05
+    ],
+    "seed_range": [
+      272001,
+      272100
+    ],
+    "report_arrivals_ms": [
+      2,
+      3,
+      4
+    ],
+    "revoke_event_ms": 5,
+    "delayed_revoke_arrival_ms": 9
+  }
+}

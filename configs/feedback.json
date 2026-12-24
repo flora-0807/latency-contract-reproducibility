@@ -1,0 +1,29 @@
+{
+  "scenario": "periodic_control",
+  "duration_ms": 12000,
+  "environment_change_ms": 3000,
+  "capacity_multiplier_after_change": 0.55,
+  "monitor_interval_ms": 100,
+  "monitor_window_ms": 200,
+  "minimum_matured_critical_jobs": 80,
+  "failure_trigger_rate": 0.02,
+  "cooldown_ms": 300,
+  "action_to_effect_ms": 60,
+  "candidate_upgrade": "q3-priority-g1.00",
+  "actions": [
+    "monitor_fixed",
+    "monitor_adapt"
+  ],
+  "stage_boundaries_ms": [
+    0,
+    3000,
+    5000,
+    12000
+  ],
+  "seed_range": [
+    51001,
+    51400
+  ],
+  "max_upgrades_per_episode": 1,
+  "ack_observation_delay_ms": 0
+}

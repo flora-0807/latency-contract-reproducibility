@@ -1,0 +1,185 @@
+{
+  "time_step_ms": 1,
+  "risk_target": 0.01,
+  "queue_bytes": 524288,
+  "source_queue_bytes": 524288,
+  "actuation_delay_ms": 60,
+  "minimum_dwell_ms": 500,
+  "notice_lead_ms": 120,
+  "schedulers": [
+    "fifo",
+    "priority"
+  ],
+  "ingress_ratios": [
+    0.85,
+    0.9,
+    1.0
+  ],
+  "degradation_cost_weight": 0.5,
+  "switch_cost": 0.002,
+  "base_capacity_bytes_per_ms": [
+    1200.0,
+    700.0,
+    350.0
+  ],
+  "channel_transition": [
+    [
+      0.986,
+      0.013,
+      0.001
+    ],
+    [
+      0.1,
+      0.875,
+      0.025
+    ],
+    [
+      0.035,
+      0.165,
+      0.8
+    ]
+  ],
+  "channel_noise_sigma": 0.06,
+  "minimum_capacity_bytes_per_ms": 50,
+  "base_ingress_ratio": 1.0,
+  "profile_shares": [
+    0.35,
+    0.65,
+    0.95
+  ],
+  "scenarios": {
+    "periodic_control": {
+      "notice_model": "scheduled",
+      "critical_period_ms": 10,
+      "critical_deadline_ms": 6,
+      "critical_bytes": 512,
+      "base_sessions": 2,
+      "episode_extra_sessions": 6,
+      "elastic_period_ms": 10,
+      "elastic_deadline_ms": 16,
+      "elastic_bytes": 640,
+      "elastic_streams_base": 2,
+      "elastic_streams_episode": 5,
+      "elastic_floor": 0.85,
+      "elastic_action": "defer",
+      "start_slack_ms": 0,
+      "allow_best_effort": false
+    },
+    "xr_frame": {
+      "notice_model": "scheduled",
+      "critical_period_ms": 16,
+      "critical_deadline_ms": 12,
+      "critical_bytes": 1200,
+      "base_sessions": 2,
+      "episode_extra_sessions": 3,
+      "elastic_period_ms": 16,
+      "elastic_deadline_ms": 1000,
+      "elastic_bytes": 1200,
+      "elastic_streams_base": 1,
+      "elastic_streams_episode": 4,
+      "elastic_floor": 0.85,
+      "elastic_action": "drop",
+      "start_slack_ms": 0,
+      "allow_best_effort": false
+    },
+    "event_sensing": {
+      "notice_model": "registered_envelope",
+      "critical_period_ms": 20,
+      "critical_deadline_ms": 10,
+      "critical_bytes": 256,
+      "base_sessions": 2,
+      "event_period_ms": 4,
+      "event_deadline_ms": 10,
+      "event_bytes": 512,
+      "event_streams": 5,
+      "event_duration_ms": 300,
+      "elastic_period_ms": 20,
+      "elastic_deadline_ms": 1000,
+      "elastic_bytes": 1000,
+      "elastic_streams_base": 2,
+      "elastic_streams_episode": 2,
+      "elastic_floor": 0.85,
+      "elastic_action": "defer",
+      "start_slack_ms": 0,
+      "allow_best_effort": true
+    }
+  },
+  "capacity_extra_ms": 100,
+  "drain_extra_ms": 2,
+  "startup_window_ms": 60,
+  "admission": {
+    "base_elastic_floor": 0.9,
+    "safe_base_candidate_id": "q3-priority-g1.00",
+    "duration_ms": 4200,
+    "episode_start_ms": 600,
+    "scheduled_episode_ms": 2800,
+    "risk_guard_fraction": 0.8,
+    "quality_guard": 0.01,
+    "screen_seed_range": [
+      14001,
+      14012
+    ],
+    "validation_seed_range": [
+      14101,
+      14500
+    ],
+    "accepted_pairs": {
+      "periodic_control": "q1-priority-g1.00__to__q2-priority-g1.00",
+      "xr_frame": "q1-priority-g1.00__to__q3-priority-g1.00",
+      "event_sensing": "q1-fifo-g1.00__to__q3-fifo-g1.00"
+    },
+    "source_balance_tolerance_bytes": 1e-06,
+    "network_balance_tolerance_bytes": 1e-05
+  },
+  "fig3a": {
+    "duration_ms": 12000,
+    "seed_range": [
+      15001,
+      15400
+    ],
+    "methods": [
+      "compiler",
+      "unsafe_reactive"
+    ],
+    "matched_reactive_control": "always_wait",
+    "command_lead_ms": 60,
+    "ack_observation_delay_ms": 0,
+    "periodic_control_episodes_ms": [
+      [
+        2400,
+        4800
+      ],
+      [
+        7440,
+        9840
+      ]
+    ],
+    "xr_frame_episodes_ms": [
+      [
+        2880,
+        5640
+      ],
+      [
+        7680,
+        10560
+      ]
+    ],
+    "event_first_window_ms": [
+      600,
+      900
+    ],
+    "event_later_anchors_ms": [
+      6839,
+      9480
+    ],
+    "event_offset_range_ms": [
+      -100,
+      100
+    ]
+  },
+  "registration": {
+    "request_ms": 540,
+    "effective_ack_ms": 600,
+    "control_transition_horizon_ms": 60
+  }
+}

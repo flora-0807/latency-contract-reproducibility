@@ -1,0 +1,7 @@
+panel,scenario,minuend,subtrahend,n_pairs,reduction_pp,low_pp,high_pp
+a,periodic_control,unsafe_reactive,compiler,400,6.822916666666666,6.010286458333333,7.6537109375000005
+a,xr_frame,unsafe_reactive,compiler,400,6.125,5.50625,6.76875
+a,event_sensing,unsafe_reactive,compiler,400,70.89367689294002,70.58035378867568,71.19198089588058
+b,periodic_control,timer_based_activation_p95,ack_gated_activation,400,0.7553571428571427,0.7124999999999999,0.7982142857142855
+b,xr_frame,timer_based_activation_p95,ack_gated_activation,400,0.8199999999999997,0.7742857142857141,0.8628571428571427
+b,event_sensing,timer_based_activation_p95,ack_gated_activation,400,7.004666666666666,6.574,7.409999999999999

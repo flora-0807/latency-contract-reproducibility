@@ -1,0 +1,33 @@
+{
+  "fig3": {
+    "seed": 60721,
+    "replicates": 4000
+  },
+  "timing": {
+    "seed": 20261207,
+    "replicates": 3000
+  },
+  "timing_contrasts": {
+    "seed": 82741,
+    "replicates": 3000
+  },
+  "reservation": {
+    "seed": 20261207,
+    "replicates": 10000
+  },
+  "state": {
+    "seed": 20261208,
+    "replicates": 10000
+  },
+  "feedback": {
+    "seed": 20261207,
+    "replicates": 5000
+  },
+  "sensitivity": {
+    "seed": 60721,
+    "replicates": 4000
+  },
+  "confidence": 0.95,
+  "alpha": 0.05,
+  "validation_t": 1.649
+}

@@ -1,0 +1,32 @@
+{
+  "duration_ms": 12000,
+  "command_leads_ms": [
+    60,
+    90,
+    120
+  ],
+  "actual_delay_conditions": [
+    "fixed60",
+    "uniform30to90"
+  ],
+  "ack_observation_delay_ms": 0,
+  "registration_request_ms": 540,
+  "first_event_leads_ms": [
+    30,
+    60,
+    90,
+    120
+  ],
+  "random_event_lead_ms": [
+    20,
+    140
+  ],
+  "scheduled_seed_range": [
+    30001,
+    30400
+  ],
+  "registered_seed_range": [
+    31001,
+    31100
+  ]
+}

@@ -1,0 +1,734 @@
+[
+  {
+    "case": "normal",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      },
+      {
+        "at_ms": 79,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      },
+      {
+        "at_ms": 80,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 4,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 4
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": true
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "delayed_upf",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      },
+      {
+        "at_ms": 10,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 10,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 10
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": true
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "duplicate",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      },
+      {
+        "at_ms": 6,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 4,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 4
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": true
+      },
+      {
+        "at_ms": 6,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 6
+        },
+        "accepted": false,
+        "reason": "duplicate_or_old_sequence",
+        "gate_open": true
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "old_version",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 4,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v17",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 4
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "scope_partial",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 4,
+        "message": {
+          "node": "upf",
+          "scope": "other",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 4
+        },
+        "accepted": false,
+        "reason": "scope_mismatch",
+        "gate_open": false
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "node_missing",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "reordered_old_after_new",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      },
+      {
+        "at_ms": 6,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      },
+      {
+        "at_ms": 9,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 4,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 4
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": true
+      },
+      {
+        "at_ms": 6,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v19",
+          "sequence": 2,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 6
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 9,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 9
+        },
+        "accepted": false,
+        "reason": "duplicate_or_old_sequence",
+        "gate_open": false
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "visible_revocation",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      },
+      {
+        "at_ms": 5,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 4,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 4
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": true
+      },
+      {
+        "at_ms": 5,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 2,
+          "kind": "revoke",
+          "lease_until_ms": 80,
+          "event_time_ms": 5,
+          "arrival_time_ms": 5
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  },
+  {
+    "case": "delayed_revocation",
+    "observations": [
+      {
+        "at_ms": 4,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      },
+      {
+        "at_ms": 8,
+        "expected_gate_open": true,
+        "actual_gate_open": true
+      },
+      {
+        "at_ms": 9,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 4,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 4
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": true
+      },
+      {
+        "at_ms": 9,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 2,
+          "kind": "revoke",
+          "lease_until_ms": 80,
+          "event_time_ms": 5,
+          "arrival_time_ms": 9
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": [
+      5,
+      9
+    ],
+    "pass": true
+  },
+  {
+    "case": "expiry_before_late_confirmation",
+    "observations": [
+      {
+        "at_ms": 85,
+        "expected_gate_open": false,
+        "actual_gate_open": false
+      }
+    ],
+    "message_log": [
+      {
+        "at_ms": 2,
+        "message": {
+          "node": "ran",
+          "scope": "RAN",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 2
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 3,
+        "message": {
+          "node": "transport",
+          "scope": "Transport",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 3
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      },
+      {
+        "at_ms": 85,
+        "message": {
+          "node": "upf",
+          "scope": "UPF",
+          "config_id": "v18",
+          "sequence": 1,
+          "kind": "effective",
+          "lease_until_ms": 80,
+          "event_time_ms": 0,
+          "arrival_time_ms": 85
+        },
+        "accepted": true,
+        "reason": null,
+        "gate_open": false
+      }
+    ],
+    "unobserved_revocation_risk_window_ms": null,
+    "pass": true
+  }
+]
