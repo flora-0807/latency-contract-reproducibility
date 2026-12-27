@@ -12,6 +12,10 @@ def measures(rows, sizes):
     # The two time integrals were accumulated at the bottleneck before drain.
     allocated = col('allocated_bytes')
     used = col('served_bytes')
+    if not np.isfinite(allocated).all() or (allocated <= 0).any():
+        raise ValueError('Invalid allocated bytes')
+    if not np.isfinite(used).all() or (used < 0).any():
+        raise ValueError('Invalid served bytes')
     if (used > allocated + 1e-5).any():
         raise ValueError('Service exceeds allocated capacity')
     base = (col('base_offered') - col('base_failed')) * sizes['critical_bytes']
@@ -20,7 +24,8 @@ def measures(rows, sizes):
     return dict(share_pct=100 * col('resource_share'), allocated_bytes=allocated,
                 served_bytes=used, unused_bytes=allocated - used,
                 on_time_bytes=base + new + elastic, elastic_bytes=elastic,
-                elastic_delivery_pct=100 * elastic / col('elastic_offered_bytes'))
+                elastic_delivery_pct=100 * elastic / col('elastic_offered_bytes'),
+                utilization_pct=100 * used / allocated)
 
 
 def main(out):

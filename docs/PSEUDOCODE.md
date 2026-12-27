@@ -35,7 +35,7 @@ For each workload independently
         Use H = 4200, one onset at 600, immediate local confirmation.
         Set e = 3400 for scheduled workloads or 900 for sensing.
         Follow Algorithms 2, 3 and 5, preserving queues across transitions.
-        Reject a candidate from screening if its byte checks fail.
+        Exclude the pair if any run fails either byte check in Algorithm 5.
         Retain it if every mean critical violation fraction <= 0.008
             and mean on-time elastic fractions >= 0.91 outside episodes
             and >= 0.86 during episodes.
@@ -43,10 +43,21 @@ For each workload independently
     Rank retained pairs as specified below. Take the first pair.
     Re-evaluate that pair on 400 independent validation seeds
         with the same duration, schedule, service and release rules.
-    Accept if each critical upper bound <= 0.01 and the elastic
-        lower bounds >= 0.90 outside episodes and >= 0.85 inside.
-    Otherwise use the fallback. Do not test a runner-up.
+    Record the byte checks in Algorithm 5 for all validation runs.
+    Issue a performance certificate if every critical upper bound <= 0.01
+        and elastic lower bounds >= 0.90 outside episodes and >= 0.85 inside.
+    If certification fails, use the fallback. Do not test a runner-up.
 ~~~
+
+**Accounting in the released analysis.** The original independent
+validation recorded the performance certificate and byte checks
+separately. The analysis reports `passed = 1` for screening, independent
+validation or fallback validation only when the stage's performance
+criteria and both byte checks hold for the group. A single failed
+byte check excludes a screening candidate from ranking or sets
+`passed = 0` for the affected validation or fallback group. The
+analysis rejects validation data for a pair other than the screening
+winner.
 
 **Evaluation cohorts.** For each seed calculate the fraction that fails
 in each row of the table below. Use packet generation times. Additional
@@ -408,11 +419,19 @@ ingress during an episode, use the active ratio g.
   covers their size. Deduct the full size and retain original deadlines.
   Retain unused credit across slots, with no accrual on an empty buffer.
 
-All selected target profiles use full ingress. Check that generated elastic
-bytes equal released plus suppressed plus source-expired bytes, including
-source overflow, within 1e−6 bytes. Check that all bytes offered to the
-network equal overflow plus served plus residual expired bytes after
-drain, within 1e−5 bytes. Partial service counts toward served bytes.
+All selected target profiles use full ingress. For each admission run,
+compute both absolute residuals after draining and final expiry. Use the
+tolerances in the `admission` object of [nominal.json](../configs/nominal.json).
+
+~~~text
+Source:     |potential − (released + expired + suppressed)| <= 1e−6 bytes
+Bottleneck: |offered − (loss + served + expired remaining)| <= 1e−5 bytes
+~~~
+
+The source balance covers elastic traffic, with source-buffer overflow
+included in expired bytes. The bottleneck balance covers critical and
+elastic traffic offered to the queue. Count overflow as loss, partial
+transmissions as service and only the unserved remainder as expired.
 
 **Sensitivity runs.** Change the low-state probability row from
 (0.035,0.165,0.800) to (0.005,0.025,0.970) for the persistent channel.
@@ -442,9 +461,13 @@ post-service minus pre-expiry queue bytes for those slots.
 4. **Resource use.** For t in [0,H), with share r(t) and capacity C(t),
    mean share = sum r(t) / H and allocated bytes = sum r(t) C(t).
    Served bytes sum actual byte decrements during this same interval,
-   including service to packets that later expire. Idle reservation area
-   accumulates max(0,r(t)−base share) outside active episodes. Report
-   horizon totals separately from any counters including drain service.
+   including service to packets that later expire. For each run, compute
+   utilization (%) = 100 × served bytes / allocated bytes over [0,H).
+   Exclude drain service from this ratio. Average the percentages with
+   equal weight per run. For a paired contrast, subtract the reference
+   percentage within each seed before averaging the differences in
+   percentage points. Idle reservation area accumulates
+   max(0,r(t)−base share) outside active episodes.
    On-time elastic delivery counts full sizes of packets completed by
    their deadlines, including those completed in the drain.
 5. **Aggregation.** Give each eligible run equal weight when averaging

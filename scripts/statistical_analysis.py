@@ -197,7 +197,38 @@ def admission(out):
         cut = TARGET * (cfg['risk_guard_fraction'] if screen else 1)
         extra = cfg['quality_guard'] if screen else 0
         row = dict(scenario=sc, stage=stage, base_profile=base, target_profile=target, n=len(runs))
-        ok = True
+
+        def read_bytes(field):
+            z = column(runs, field + '_bytes')
+            if not np.isfinite(z).all() or (z < 0).any():
+                raise ValueError('Invalid counter: ' + field)
+            return z
+
+        src = np.abs(
+            read_bytes('elastic_potential') -
+            (read_bytes('elastic_released') +
+             read_bytes('elastic_expired') +
+             read_bytes('elastic_suppressed'))
+        )
+
+        net = np.abs(
+            read_bytes('network_offered') -
+            (read_bytes('network_loss') +
+             read_bytes('network_served') +
+             read_bytes('network_expired_remaining'))
+        )
+
+        ok = bool(
+            (src <= cfg['source_balance_tolerance_bytes']).all()
+            and
+            (net <= cfg['network_balance_tolerance_bytes']).all()
+        )
+
+        row.update(
+            max_source_abs_error_bytes=float(src.max()),
+            max_network_abs_error_bytes=float(net.max()),
+            accounting_ok=int(ok)
+        )
         for field in runs[0]:
             if not field.endswith('_offered'):
                 continue

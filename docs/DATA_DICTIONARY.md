@@ -57,6 +57,19 @@ The run-level startup rate pools episode counts before division. A zero-miss epi
 | `elastic_outside_delivered`, `elastic_outside_offered` | integer bytes | On-time complete elastic payload and generated payload outside traffic episodes. |
 | `elastic_inside_delivered`, `elastic_inside_offered` | nullable integer bytes | Same counts for traffic generated during episodes, including offered demand subject to ingress control. |
 
+The following counters cover traffic generated during [0,H), with H = 4,200 ms. Each run ends after queue draining and final expiry processing. Byte counts can be fractional when a packet receives partial service.
+
+| Field | Type and unit | Meaning |
+|---|---|---|
+| `elastic_potential_bytes` | real bytes | Elastic demand generated in [0,H) before ingress decisions. |
+| `elastic_released_bytes` | real bytes | Elastic payload submitted to the bottleneck through the end of the drain, including deferred releases and packets subsequently dropped at enqueue. |
+| `elastic_expired_bytes` | real bytes | Elastic payload lost to source-buffer overflow or source expiry, including any residual payload discarded at final cleanup. |
+| `elastic_suppressed_bytes` | real bytes | Elastic payload suppressed by the ingress rule at generation in [0,H). |
+| `network_offered_bytes` | real bytes | Critical and elastic payload presented to the bottleneck through the end of the drain, including enqueue losses. Packets blocked before enqueue are excluded. |
+| `network_loss_bytes` | real bytes | Full packet sizes discarded on bottleneck overflow through the end of the drain. |
+| `network_served_bytes` | real bytes | Service delivered by the bottleneck through the end of the drain, including partial transmissions of packets that later expire. |
+| `network_expired_remaining_bytes` | real bytes | Unserved portions of queued packets at expiry, including residual bytes discarded at final cleanup. |
+
 The following stems each have an `_offered` column (denominator) and a `_failed` column (numerator), both integer packet counts. Cohorts overlap. Do not add their counts across stems. In the base-only check, all fields tied to an episode or configuration transition are blank, including inside-episode elastic counts. Only `base_full` is evaluated for critical traffic. When an offered count is zero, its rate is undefined.
 
 Let s and e denote episode start and exclusive end, D the critical deadline of the workload, r the first preparation request and a the first confirmation time, all in ms. The exposure interval is [s − D, e + D).
@@ -302,13 +315,14 @@ In `resource_summary.csv` and `statistical_summary.csv` the first six text field
 
 ### Resource estimates
 
-`duration_ms` is the integer arrival horizon. Each remaining field is a real mean, or the mean difference between matching measurements. Share and delivery contrasts use percentage points. Divide byte values by 1,000,000 for decimal MB.
+`duration_ms` is the integer arrival horizon. Each remaining field is a real mean, or the mean difference between matching measurements. Share, utilization and delivery contrasts use percentage points. Divide byte values by 1,000,000 for decimal MB.
 
 | Field | Definition |
 |---|---|
 | `share_pct` | 100 times the time average of active resource fractions. |
 | `allocated_bytes`, `served_bytes` | Actual capacity integral and actual service integral on [0,H), in bytes. The scripts aggregate the horizon counters in the public tables. |
 | `unused_bytes` | Allocated minus served bytes, same horizon. |
+| `utilization_pct` | Mean of 100 times the ratio of served bytes to allocated bytes within each run. Both counters exclude queue draining. Paired differences are expressed in percentage points. |
 | `on_time_bytes` | Successful base and additional packet counts times their respective sizes plus on-time elastic bytes. Classify by generation before H and follow through drain. This differs from pre-drain byte service. |
 | `elastic_bytes`, `elastic_delivery_pct` | Timely elastic bytes and 100 times their ratio to generated elastic bytes. |
 
@@ -338,4 +352,12 @@ Where a ratio is reported, `numerator` and `denominator` are the integer totals 
 
 ### Admission estimates
 
-`admission_summary.csv` groups the admission table by `scenario`, `stage`, `base_profile` and `target_profile`. `n` is the integer number of runs. Each critical stem in the admission input table and the elastic stems `elastic_outside`, `elastic_inside` produce real `_pct` equal-run means. Each `_bound_pct` is the validation upper limit for violations or lower limit for elastic delivery, in percent. Screening uses point estimates, leaving bounds blank. Non-applicable fallback endpoints remain empty. `cost` is the dimensionless screening objective. Integer `passed` indicates satisfaction of the stage criteria and `selected` identifies the winning pair (1 yes, 0 no). Fallback rows have no target or selection. Validation and fallback have no screening cost.
+`admission_summary.csv` groups the admission table by `scenario`, `stage`, `base_profile` and `target_profile`. `n` is the integer number of runs. Each critical stem in the admission input table and the elastic stems `elastic_outside`, `elastic_inside` produce real `_pct` equal-run means. Each `_bound_pct` is the validation upper limit for violations or lower limit for elastic delivery, in percent. Screening uses point estimates, leaving bounds blank. Non-applicable fallback endpoints remain empty. `cost` is the dimensionless screening objective. Fallback rows have no target or selection. Validation and fallback have no screening cost.
+
+| Field | Definition |
+|---|---|
+| `max_source_abs_error_bytes` | Maximum absolute source byte-balance residual across runs in the group, in bytes. |
+| `max_network_abs_error_bytes` | Maximum absolute bottleneck byte-balance residual across runs in the group, in bytes. |
+| `accounting_ok` | Equals 1 if every run satisfies both byte-conservation tolerances and 0 otherwise. |
+| `passed` | Equals 1 if the group meets the performance criteria for its stage and `accounting_ok` is 1. Otherwise it equals 0. |
+| `selected` | Equals 1 for the screening winner and its independent validation row, irrespective of the validation outcome. Other candidates receive 0. The fallback entry is blank. |

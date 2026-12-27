@@ -4,6 +4,10 @@
 
 This repository supports independent **reanalysis** of simulation records. It supplies the decision rules in pseudocode, experimental configurations, seed definitions, machine-readable observations and executable analysis scripts. The scripts rebuild Figure 3, resource comparisons and statistical estimates from run-level counts and measurements. Repeating the simulations from scratch requires an independent implementation of the model. The simulator source is outside this release.
 
+The resource analysis computes utilization as the equal-run mean of the ratio of served bytes to allocated bytes over the arrival horizon. The admission analysis checks source and bottleneck byte conservation using the released per-run counters and the tolerances specified in the configuration.
+
+The admission records were reconstructed using the original experimental settings and random seeds and checked against the archived aggregate results.
+
 ## Reproduce the results
 
 Run the commands below from the repository root. The reference environment for the three analysis commands is Windows x64, CPython 3.8.8, NumPy 1.24.4 and Matplotlib 3.3.4. The original simulation and analysis environment also included SciPy 1.10.1 and pandas 1.2.4. Neither is needed here. The pinned packages target the reference Python version. Use a separate environment.
@@ -24,7 +28,7 @@ python scripts/statistical_analysis.py
 | `resource_summary.py` | [Resource estimates and paired differences](results/resource_summary.csv) |
 | `statistical_analysis.py` | [Endpoint estimates and contrasts](results/statistical_summary.csv), [admission checks](results/admission_summary.csv) |
 
-The three commands run independently. Add `--out rebuilt` to each command to keep the reference outputs intact. All inputs are local. Plotting uses a noninteractive backend and prefers Arial. Available fonts and PDF backends may affect rendering. Compare numerical CSV contents before comparing PDF bytes. The [SHA-256 manifest](checksums.sha256) covers the distributed files except itself. To check a new checkout with LF line endings, run `sha256sum -c checksums.sha256` where available, before regenerating outputs.
+The three commands run independently. Add `--out rebuilt` to each command to keep the reference outputs intact. All inputs are local. Plotting uses a noninteractive backend and prefers Arial. The reference PDF uses Arial and the Windows Conda build of Matplotlib 3.3.4 (`matplotlib-base` build `py38h49ac443_0`) with FreeType 2.14.3. The PyPI wheel for the same Matplotlib version can place labels slightly differently. Compare the numerical CSV files before comparing PDF bytes. The [SHA-256 manifest](checksums.sha256) covers the distributed files except itself. To check a new checkout with LF line endings, run `sha256sum -c checksums.sha256` where available, before regenerating outputs.
 
 ## Read the experiments
 
@@ -32,7 +36,7 @@ The three workloads run separately. Periodic control uses short, regular critica
 
 | Evidence | Input under `data/` | Records | What the comparison measures |
 |---|---|---:|---|
-| Section III-B, profile selection | `calibration/admission.csv` | 6,288 | Screening, independent validation and fallback. Reconstructed from fixed inputs and checked against the archived candidate and validation summaries. |
+| Section III-B, profile selection | `calibration/admission.csv` | 6,288 | Screening, independent validation and fallback, including per-run byte balances. |
 | Figure 2 and Figure 3 | `fig3/runs.csv`, `fig3/episodes.csv` | 4,800 runs | Panel (a) compares startup delivery in 12 s at fixed 60 ms. Panel (b) compares generation-time blocking in 4.2 s at variable delays. Both observe local confirmation immediately. |
 | Section IV-B, preparation | `fig3/reactive_ack.csv` | 1,200 runs | Same allocation as reactive control, with release gated by confirmation. The episode table also covers these runs. |
 | Section IV-B, command timing | `timing/runs.csv` | 5,800 runs | Notice, issue lead, delay law and registration-to-event gap. |
